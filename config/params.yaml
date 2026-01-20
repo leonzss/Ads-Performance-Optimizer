@@ -1,0 +1,47 @@
+# Data processing parameters
+data:
+  raw_path: "data/raw/global_ads_performance.csv"
+  processed_path: "data/processed/ads_processed.csv"
+  
+  # Columns to keep
+  features:
+    numerical: ['impressions', 'clicks', 'CTR', 'CPC', 'ad_spend', 'conversions', 'CPA', 'revenue']
+    categorical: ['platform', 'campaign_type', 'industry', 'country']
+    temporal: ['date']
+    target: 'ROAS'
+  
+  # Cleaning thresholds
+  cleaning:
+    min_impressions: 100
+    max_cpc: 100
+    min_ctr: 0.0001
+    max_ctr: 0.5
+    
+# Modeling parameters
+modeling:
+  roas_prediction:
+    test_size: 0.2
+    random_state: 42
+    cv_folds: 5
+    hyperparams:
+      xgboost:
+        n_estimators: 100
+        max_depth: 6
+        learning_rate: 0.1
+        subsample: 0.8
+      random_forest:
+        n_estimators: 100
+        max_depth: 10
+        min_samples_split: 2
+        
+# Optimization parameters
+optimization:
+  total_budget: 100000
+  min_platform_budget: 10000
+  roas_threshold: 2.0
+  
+# Dashboard settings
+dashboard:
+  port: 8501
+  theme: "light"
+  page_title: "Ad Performance Optimizer"
